@@ -61,7 +61,9 @@
     ".github/scripts/codeql-autofix-wrapper.selfcheck.mjs",
     ".github/scripts/codeql-alert-preflight.mjs",
     ".github/scripts/dependency-stale-fallback.mjs",
-    ".github/scripts/dependency-stale-fallback.selfcheck.mjs"
+    ".github/scripts/dependency-stale-fallback.selfcheck.mjs",
+    ".github/scripts/validate_scanner_updates.py",
+    ".github/scripts/controller-queue.selfcheck.mjs"
   ],
   "ecosystems": {
     "npm": {

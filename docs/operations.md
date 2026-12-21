@@ -128,7 +128,7 @@ When GitHub Dependency graph is unavailable, npm Audit and Trivy remain active r
 
 ## Dependency maintenance
 
-Dependabot maintains npm and GitHub Actions updates. Automated proposals must clear the same repository, runtime, deterministic GraphQL, schema/manifest, evidence and security contracts as human-authored changes.
+Dependabot retains daily npm discovery. GitHub Actions discovery runs every calendar day at 09:00 America/New_York, with three-day stabilization for ordinary Actions and a cooldown exemption only for `github/codeql-action/*`. Automated proposals must clear the same repository, runtime, deterministic GraphQL, schema/manifest, evidence and security contracts as human-authored changes.
 
 The package engine range deliberately qualifies supported Node lines rather than silently accepting future majors. Runtime expansion is a support decision, not an incidental dependency update.
 
@@ -150,3 +150,13 @@ The package engine range deliberately qualifies supported Node lines rather than
 ## Operating principle
 
 Use the **lowest boundary that can disprove the requirement**. Schema, AST, execution and loopback transport contracts should remain deterministic; add a live endpoint only when the requirement genuinely depends on deployed environment semantics.
+
+## Scanner currency and serialized controller queues
+
+CodeQL initialization and analysis share one reviewed immutable revision and its patched default CLI. The protected scanner-policy guard executes in required security preparation and read-only governance tests. It rejects hidden or duplicate policy mappings, disabled or redirected discovery, broad cooldown exemptions, weekday-only schedules, and mutable, mismatched or below-floor scanner references.
+
+Every privileged dependency-governance wake shares one noncanceling `reconcile` mutex; read-only PR self-tests retain isolated per-head groups. Both dependency governance and CodeQL Autofix retain up to 100 pending runs with `queue: max`. Existing schedules and exact-current-main, signed-head and owner-approval revalidation remain necessary; queue retention is not authorization and does not guarantee unlimited delivery.
+
+The protected controller-queue selfcheck verifies exact mutexes, noncancellation, bounded retention, protected/watch coverage and actual test invocation. The folded Node test command deliberately has no shell continuation escapes because YAML already joins its lines. All existing governance, recovery, stale-fallback and Autofix tests remain in that command; no assertions or qualifying checks are removed.
+
+The independent GraphQL live-alert preflight and immutable canonical Autofix controller are unchanged. Runtime dependencies, schema and operation contracts, deterministic test/coverage evidence, Node compatibility and external-target opt-in boundaries are unchanged. Native Dependency Review remains a separate service-access exception. A successful independent scan does not restore that comparison service or establish a global absence of vulnerabilities.

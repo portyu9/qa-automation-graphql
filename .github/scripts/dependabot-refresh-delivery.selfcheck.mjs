@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import process from 'node:process';
-import { deliver, main } from './dependabot-refresh-delivery.mjs';
+import { bindDeliveryConfig, deliver, main } from './dependabot-refresh-delivery.mjs';
 
 const HEAD = 'a'.repeat(40);
 const BASE = 'b'.repeat(40);
@@ -171,4 +171,27 @@ test('untrusted execution is refused before loading any credentialed controller'
     if (previous.event === undefined) delete process.env.GITHUB_EVENT_NAME; else process.env.GITHUB_EVENT_NAME = previous.event;
     if (previous.ref === undefined) delete process.env.GITHUB_REF; else process.env.GITHUB_REF = previous.ref;
   }
+});
+
+
+test('delivery policy independently binds outbound base selection to literal main', () => {
+  let calls = 0;
+  const raw = { baseBranch: 'main', unchangedPolicy: ['retain-all-gates'] };
+  const bound = bindDeliveryConfig(raw, (value) => { calls += 1; assert.equal(value, raw); return []; });
+  assert.equal(calls, 1);
+  assert.equal(bound.baseBranch, 'main');
+  assert.equal(bound.unchangedPolicy, raw.unchangedPolicy);
+  raw.baseBranch = 'release';
+  assert.equal(bound.baseBranch, 'main');
+  assert.ok(Object.isFrozen(bound));
+  assert.throws(() => { bound.baseBranch = 'release'; }, TypeError);
+});
+test('alternate malformed and missing file-derived branch targets fail before validation or transport', () => {
+  for (const value of [null, [], {}, { baseBranch: 'release' }, { baseBranch: 'main\n' },
+    { baseBranch: '../private' }, { baseBranch: true }, { baseBranch: 'https://attacker.invalid' }]) {
+    assert.throws(() => bindDeliveryConfig(value, () => { assert.fail('must not continue'); }), /literal main/u);
+  }
+});
+test('literal main never bypasses independent full governance validation', () => {
+  assert.throws(() => bindDeliveryConfig({ baseBranch: 'main' }, () => ['invalid scanner policy']), /invalid governance policy/u);
 });

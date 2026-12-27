@@ -101,12 +101,22 @@ export async function deliver({ api, ownerApi, assessment, config }) {
   return { decision: 'delivered', comment: posted.id };
 }
 
+export function bindDeliveryConfig(raw, validate) {
+  // This adapter is exclusively an accepted-main controller. File data may
+  // confirm that identity, but must not select an outbound branch request.
+  requireProof(object(raw) && raw.baseBranch === 'main', 'policy must target literal main');
+  requireProof(validate(raw).length === 0, 'invalid governance policy');
+  return Object.freeze({ ...raw, baseBranch: 'main' });
+}
+
 export async function main() {
   requireProof(['push', 'schedule', 'workflow_run', 'workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME)
     && process.env.GITHUB_REF === 'refs/heads/main', 'not trusted-main execution');
   const governance = await import('./dependency-governance.mjs');
-  const config = JSON.parse(readFileSync(new URL('../dependency-governance.json', import.meta.url), 'utf8'));
-  requireProof(governance.validateConfig(config).length === 0, 'invalid governance policy');
+  const config = bindDeliveryConfig(
+    JSON.parse(readFileSync(new URL('../dependency-governance.json', import.meta.url), 'utf8')),
+    governance.validateConfig,
+  );
   const options = { repository: process.env.GITHUB_REPOSITORY, maxPaginationPages: config.maxPaginationPages };
   const api = new governance.GitHubApi({ ...options, token: process.env.GITHUB_TOKEN });
   const ownerApi = new governance.GitHubApi({ ...options, token: process.env.DEPENDABOT_OWNER_TOKEN });

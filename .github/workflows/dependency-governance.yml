@@ -12,6 +12,8 @@ on:
       - '.github/scripts/codeql-autofix-wrapper.selfcheck.mjs'
       - '.github/workflows/codeql-autofix.yml'
       - '.github/scripts/dependency-governance.mjs'
+      - '.github/scripts/dependabot-refresh-delivery.mjs'
+      - '.github/scripts/dependabot-refresh-delivery.selfcheck.mjs'
       - '.github/scripts/merged-branch-reconciler.mjs'
       - '.github/scripts/dependency-governance.selfcheck.mjs'
       - '.github/scripts/validate_codeql_sarif.py'
@@ -92,6 +94,7 @@ jobs:
         run: >-
           node --test
           .github/scripts/dependency-governance.selfcheck.mjs
+          .github/scripts/dependabot-refresh-delivery.selfcheck.mjs
           .github/scripts/dependency-recovery-policy.selfcheck.mjs
           .github/scripts/dependency-stale-fallback.selfcheck.mjs
           .github/scripts/codeql-autofix-wrapper.selfcheck.mjs
@@ -166,4 +169,7 @@ jobs:
           WORKFLOW_RUN_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch || '' }}
           WORKFLOW_RUN_NAME: ${{ github.event.workflow_run.name || '' }}
           WORKFLOW_RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion || '' }}
-        run: node .github/scripts/dependency-governance.mjs
+        run: |
+          node .github/scripts/dependabot-refresh-delivery.mjs
+          node .github/scripts/dependency-governance.mjs
+          node .github/scripts/dependabot-refresh-delivery.mjs
